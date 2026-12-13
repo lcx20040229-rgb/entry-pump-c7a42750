@@ -18,6 +18,11 @@ bounded while the guardrail stays satisfied even in a quiet window.
 Everything is a pure function of the hello/batch stream: no clock, no
 network, no files, no unseeded randomness, sorted iteration everywhere a
 choice is made.  Two runs therefore emit byte-identical action logs.
+
+Tuning note: tightening the flow share to 0.72 with a 0.35 momentum cap,
+and separately raising size to 0.75 SOL with a 450-slot entry gap, both
+scored below this configuration on the dev window, so the looser, smaller,
+slower settings above are the ones that ship.
 """
 
 import os
